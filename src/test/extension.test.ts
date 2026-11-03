@@ -5,7 +5,7 @@ import * as path from 'path';
 import { candidateFolders, loadSection } from '../discovery';
 import { findScript, prSpecs, runRefresh } from '../refresh';
 import { RepoInfo, localChangesFor, parseRemote } from '../localChanges';
-import { Pr, Section, ciPillFor, countNeedsYou, parseStatusFile, pickNext, pillFor } from '../model';
+import { Pr, Section, ciPillFor, countNeedsYou, crPillFor, parseStatusFile, pickNext, pillFor } from '../model';
 import { buildState } from '../view';
 
 export const pr = (o: Partial<Pr>): Pr => ({ repo: "o/r", number: 1, title: "t", url: "u", base: "main", phase: "ready", status: "ready:ready", next: "merge", hint: "", reviewOrder: null, ...o });
@@ -32,6 +32,13 @@ suite("model", () => {
 		assert.deepStrictEqual(ciPillFor(pr({ status: "ready:ci-pending" })), { label: "CI running", tone: "yellow" });
 		assert.strictEqual(ciPillFor(pr({ status: "ready:needs-you", ci: "ok" })), undefined);
 		assert.strictEqual(ciPillFor(pr({ status: "ready:needs-you" })), undefined);
+	});
+
+	test("crPillFor shows CodeRabbit running beside any status but its own", () => {
+		assert.deepStrictEqual(crPillFor(pr({ status: "ready:needs-you", cr: "running" })), { label: "CodeRabbit running", tone: "yellow" });
+		assert.strictEqual(crPillFor(pr({ status: "ready:cr-pending", cr: "running" })), undefined);
+		assert.strictEqual(crPillFor(pr({ status: "ready:needs-you", cr: "idle" })), undefined);
+		assert.strictEqual(crPillFor(pr({ status: "ready:needs-you" })), undefined);
 	});
 
 	test("pillFor tolerates old JSON", () => {

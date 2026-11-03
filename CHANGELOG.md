@@ -2,6 +2,11 @@
 
 All notable changes to the "pr-review-loop" extension will be documented in this file.
 
+## 0.1.2
+
+- "CI running" pill beside the turn status while CI runs.
+- "CodeRabbit running" pill beside the turn status while CodeRabbit reviews (needs pr-review-loop 0.1.4 or later).
+
 ## 0.1.0
 
 - Sidebar showing the `pr-status.json` from the `resolving-pr-review-comments` skill.

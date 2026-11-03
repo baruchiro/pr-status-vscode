@@ -14,6 +14,7 @@ export interface Pr {
 	headRefOid?: string;
 	threads?: number;
 	ci?: "pending" | "failing" | "ok" | "none";
+	cr?: "running" | "idle";
 }
 
 export interface StatusFile {
@@ -84,6 +85,10 @@ export function pillFor(pr: Pr): { label: string; tone: Tone } {
 
 export function ciPillFor(pr: Pr): { label: string; tone: Tone } | undefined {
 	return pr.ci === "pending" || pr.status.endsWith(":ci-pending") ? { label: "CI running", tone: "yellow" } : undefined;
+}
+
+export function crPillFor(pr: Pr): { label: string; tone: Tone } | undefined {
+	return pr.cr === "running" && !pr.status.endsWith(":cr-pending") ? { label: "CodeRabbit running", tone: "yellow" } : undefined;
 }
 
 export function pickNext(sections: Section[], localChanges: ReadonlySet<string>): { sectionIndex: number; pr: Pr } | undefined {

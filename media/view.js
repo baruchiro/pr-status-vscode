@@ -75,6 +75,9 @@
 		if (pr.ciPill) {
 			pills.push(pill(pr.ciPill.label, pr.ciPill.tone));
 		}
+		if (pr.crPill) {
+			pills.push(pill(pr.crPill.label, pr.crPill.tone));
+		}
 		return pills;
 	}
 
