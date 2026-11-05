@@ -22,7 +22,7 @@ A sidebar that shows your pull requests in review order and whose turn it is, li
 claude plugin marketplace add baruchiro/skills && claude plugin install pr-review-loop@skills
 ```
 
-If the installed skill is too old to write JSON, the panel shows an error telling you to update it (`claude plugin install pr-review-loop@skills`).
+If the installed skill is too old to write JSON, the panel shows an error telling you to update it (`claude plugin update pr-review-loop@skills`).
 
 ## How the file is found
 
