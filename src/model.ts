@@ -15,6 +15,7 @@ export interface Pr {
 	threads?: number;
 	ci?: "pending" | "failing" | "ok" | "none";
 	cr?: "running" | "idle";
+	files?: number;
 }
 
 export interface StatusFile {

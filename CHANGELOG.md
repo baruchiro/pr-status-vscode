@@ -6,6 +6,7 @@ All notable changes to the "pr-review-loop" extension will be documented in this
 
 - "CI running" pill beside the turn status while CI runs.
 - "CodeRabbit running" pill beside the turn status while CodeRabbit reviews (needs pr-review-loop 0.1.4 or later).
+- Changed-file count pill on each PR (needs pr-review-loop 0.1.7 or later).
 
 ## 0.1.0
 

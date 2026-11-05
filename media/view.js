@@ -87,6 +87,9 @@
 			pills.push(pill("Draft", "neutral", "meta"));
 		}
 		pills.push(pill(pr.repo + " → " + pr.base, "neutral", "meta"));
+		if (typeof pr.files === "number") {
+			pills.push(pill(pr.files === 1 ? "1 file" : pr.files + " files", "neutral", "meta"));
+		}
 		return pills;
 	}
 
